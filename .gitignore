@@ -1,0 +1,30 @@
+﻿## Build output
+bin/
+obj/
+publish/
+artifacts/
+*.user
+*.suo
+
+## Test output
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+
+## IDEs
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+## Local state
+data/
+.data/
+appsettings.Local.json
+.env
+.env.*
+
+## OS noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "customers": {
+      "command": "dotnet",
+      "args": ["run", "--project", "src/McpServer"],
+      "env": {
+        "MCP_DB_PATH": ".data/customers.db"
+      }
+    }
+  }
+}
