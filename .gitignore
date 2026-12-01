@@ -19,8 +19,14 @@ coverage*.json
 !.vscode/extensions.json
 
 ## Local state
-data/
+# Anchored to the repository root on purpose: an unanchored "data/" also
+# matches src/McpServer.Core/Data/ on case-insensitive filesystems (Windows,
+# macOS) and silently drops the source folder from the commit.
+/data/
 .data/
+*.db
+*.db-shm
+*.db-wal
 appsettings.Local.json
 .env
 .env.*
