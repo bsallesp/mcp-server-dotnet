@@ -8,16 +8,17 @@ namespace McpServer.Data;
 /// </summary>
 public sealed class CustomerDatabase : IDisposable
 {
-    private const string DefaultPath = ".data/customers.db";
-
     private readonly SqliteConnection _connection;
 
     /// <summary>
-    /// Opens the database named by <c>MCP_DB_PATH</c> (default
-    /// <c>.data/customers.db</c>, relative to the current directory).
+    /// Opens the database named by <c>MCP_DB_PATH</c>, defaulting to
+    /// <c>data/customers.db</c> under the build output directory. That is local
+    /// state on purpose: delete it and the seed comes back on the next start.
     /// </summary>
     public CustomerDatabase()
-        : this(Environment.GetEnvironmentVariable("MCP_DB_PATH") is { Length: > 0 } path ? path : DefaultPath)
+        : this(Environment.GetEnvironmentVariable("MCP_DB_PATH") is { Length: > 0 } path
+            ? path
+            : Path.Combine(AppContext.BaseDirectory, "data", "customers.db"))
     {
     }
 
