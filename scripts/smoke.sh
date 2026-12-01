@@ -20,7 +20,10 @@ request=$(cat <<'JSON'
 JSON
 )
 
-output=$(printf '%s\n' "$request" | dotnet "$server_dll")
+# Keep stdin open after the last request: the stdio server drains its queue
+# while the pipe is open, and an immediate EOF can drop the responses before
+# they are written (0 responses on fast machines).
+output=$( { printf '%s\n' "$request"; sleep 2; } | dotnet "$server_dll" )
 count=$(printf '%s\n' "$output" | grep -c '"jsonrpc"' || true)
 
 printf '%s\n' "$output"
