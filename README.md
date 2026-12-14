@@ -71,6 +71,30 @@ A rejected call returns text, not an exception:
 
 This is a contract, not a SQL parser. `docs/architecture.md` explains the trade-off and what a production version would add (a read-only database role, a real parser, per-tenant scoping).
 
+## Architecture
+
+```mermaid
+flowchart LR
+    client([MCP client<br/>e.g. Claude Code]) <-->|stdio JSON-RPC| host
+
+    subgraph host[McpServer - host]
+        di[DI + stdio transport<br/>logs to stderr]
+    end
+
+    subgraph core[McpServer.Core]
+        tools[search_docs<br/>get_customer<br/>run_sql_readonly]
+        guard[SqlGuard<br/>allowlist, 1 statement,<br/>50-row cap]
+        tools --> guard
+    end
+
+    host --> tools
+    guard --> db[(SQLite<br/>Customers, Orders)]
+    tools --> docs[docs/<br/>indexed snippets]
+```
+
+The host is only wiring; the tools and the guard live in
+`McpServer.Core`, where they are unit tested without a transport.
+
 ## Project layout
 
 ```
@@ -102,3 +126,4 @@ dotnet test
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
