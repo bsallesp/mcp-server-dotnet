@@ -69,7 +69,7 @@ A rejected call returns text, not an exception:
 }
 ```
 
-This is a contract, not a SQL parser. `docs/architecture.md` explains the trade-off and what a production version would add (a read-only database role, a real parser, per-tenant scoping).
+This is a demo guard, not a SQL parser or a database-enforced read-only boundary. The SQLite connection is writable so the sample can create and seed its database. The tool also caps input at 4,096 characters, execution at 10 seconds, and results at 50 rows. Do not point this demo at production data. A production version should use a database identity restricted to approved read-only views, a real SQL parser, tenant scoping, and audit logging. `docs/architecture.md` explains the trade-offs.
 
 ## Architecture
 

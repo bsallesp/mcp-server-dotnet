@@ -23,7 +23,7 @@ The server is a console application (`Host.CreateApplicationBuilder`) with three
 4. requires every `FROM`/`JOIN` target to be in the allowlist (`customers`, `orders`),
 5. wraps the query as `SELECT * FROM (<sql>) AS guarded LIMIT 50`.
 
-That is not a SQL parser, and the README says so. It is a narrow, testable contract: the model can read, it cannot write, and it cannot escape the allowlist with a second statement.
+That is not a SQL parser. It is a narrow demo guard, not a database-enforced permission boundary: the SQLite connection is opened writable so the sample can initialize its schema and seed data. The guard also limits SQL input to 4,096 characters, query execution to 10 seconds, and output to 50 rows. Do not connect this sample directly to production or tenant data. A production deployment should use a database principal restricted to approved read-only views, a parser or query builder with an explicit allowlist, tenant scoping, and audit logging.
 
 ## Limits worth stating out loud
 
