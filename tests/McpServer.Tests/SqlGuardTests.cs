@@ -61,6 +61,15 @@ public class SqlGuardTests
         SqlGuard.Validate("SELECT Id FROM Orders;").IsValid.Should().BeTrue();
     }
 
+    [Theory]
+    [InlineData("SELECT '-- text, not a comment' AS note FROM Customers")]
+    [InlineData("SELECT 'DROP TABLE Customers' AS note FROM Customers")]
+    [InlineData("SELECT 'it''s valid' AS note FROM Customers")]
+    public void Allows_comment_markers_and_keywords_inside_string_literals(string sql)
+    {
+        SqlGuard.Validate(sql).IsValid.Should().BeTrue();
+    }
+
     [Fact]
     public void Rejects_sql_over_the_input_limit()
     {
