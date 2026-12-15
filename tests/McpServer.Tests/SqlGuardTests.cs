@@ -33,6 +33,11 @@ public class SqlGuardTests
     [InlineData("SELECT * FROM Customers; SELECT * FROM Orders")]
     [InlineData("PRAGMA table_info(Customers)")]
     [InlineData("SELECT * INTO backup FROM Customers")]
+    [InlineData("SELECT * FROM (SELECT Name FROM Customers) AS nested")]
+    [InlineData("SELECT * FROM Customers, Secrets")]
+    [InlineData("SELECT * FROM Customers c JOIN Secrets s ON s.Id = c.Id")]
+    [InlineData("WITH c AS (SELECT * FROM Customers) SELECT * FROM c")]
+    [InlineData("SELECT readfile('/etc/passwd') FROM Customers")]
     public void Rejects_writes_comments_and_unknown_tables(string sql)
     {
         var result = SqlGuard.Validate(sql);
@@ -54,5 +59,25 @@ public class SqlGuardTests
     public void Allows_a_trailing_semicolon()
     {
         SqlGuard.Validate("SELECT Id FROM Orders;").IsValid.Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("SELECT '-- text, not a comment' AS note FROM Customers")]
+    [InlineData("SELECT 'DROP TABLE Customers' AS note FROM Customers")]
+    [InlineData("SELECT 'it''s valid' AS note FROM Customers")]
+    public void Allows_comment_markers_and_keywords_inside_string_literals(string sql)
+    {
+        SqlGuard.Validate(sql).IsValid.Should().BeTrue();
+    }
+
+    [Fact]
+    public void Rejects_sql_over_the_input_limit()
+    {
+        var sql = $"SELECT {new string('1', SqlGuard.MaxSqlLength)}";
+
+        var result = SqlGuard.Validate(sql);
+
+        result.IsValid.Should().BeFalse();
+        result.Reason.Should().Contain("character limit");
     }
 }

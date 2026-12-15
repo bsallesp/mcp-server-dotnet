@@ -69,7 +69,7 @@ A rejected call returns text, not an exception:
 }
 ```
 
-This is a contract, not a SQL parser. `docs/architecture.md` explains the trade-off and what a production version would add (a read-only database role, a real parser, per-tenant scoping).
+This is a demo guard, not a SQL parser or a database-enforced read-only boundary. The SQLite connection is writable so the sample can create and seed its database. The tool also caps input at 4,096 characters, execution at 10 seconds, and results at 50 rows. Do not point this demo at production data. A production version should use a database identity restricted to approved read-only views, a real SQL parser, tenant scoping, and audit logging. `docs/architecture.md` explains the trade-offs.
 
 ## Architecture
 
@@ -119,7 +119,7 @@ stdio owns stdin/stdout, so **every log line goes to stderr**. `Program.cs` sets
 dotnet test
 ```
 
-21 tests: the guard matrix (writes, comments, multi-statement, unknown tables, empty input), tool behaviour against an in-memory SQLite database, and the 50-row cap.
+Unit tests cover the SQL guard matrix and tool behaviour against an in-memory SQLite database. A protocol integration test starts the actual server process over stdio and checks initialization, tool discovery, a successful read, and rejection of a write.
 
 > Windows Smart App Control blocks loading newly built, unsigned test assemblies. On such a machine run the tests in CI (Ubuntu) or use the stdio smoke test locally; the server itself runs fine because it is hosted by the signed `dotnet` process.
 

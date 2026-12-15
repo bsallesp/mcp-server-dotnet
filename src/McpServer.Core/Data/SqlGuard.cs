@@ -13,6 +13,9 @@ public static class SqlGuard
     /// <summary>Hard cap on returned rows. The wrapper query enforces it.</summary>
     public const int MaxRows = 50;
 
+    /// <summary>Maximum SQL input length, to bound parsing work per tool call.</summary>
+    public const int MaxSqlLength = 4096;
+
     private static readonly HashSet<string> AllowedTables = new(StringComparer.OrdinalIgnoreCase)
     {
         "customers",
@@ -52,6 +55,11 @@ public static class SqlGuard
         }
 
         var statement = sql.Trim();
+        if (statement.Length > MaxSqlLength)
+        {
+            return SqlGuardResult.Reject($"SQL exceeds the {MaxSqlLength}-character limit.");
+        }
+
         var masked = MaskStringLiterals(statement).Trim();
 
         if (masked.Contains("--", StringComparison.Ordinal) || masked.Contains("/*", StringComparison.Ordinal))

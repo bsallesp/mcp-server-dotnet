@@ -5,5 +5,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/McpServer.Tests/McpServer.Tests.csproj" />
+    <Project Path="tests/McpServer.ProtocolTests/McpServer.ProtocolTests.csproj" />
   </Folder>
 </Solution>

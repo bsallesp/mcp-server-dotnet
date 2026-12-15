@@ -62,7 +62,7 @@ public sealed class CustomerTools(CustomerDatabase database, DocsSearch docs)
     }
 
     [McpServerTool(Name = "run_sql_readonly")]
-    [Description("Runs one read-only SELECT against the sample database (customers, orders). Rejects writes, comments, multiple statements and unknown tables. Results are capped at 50 rows.")]
+    [Description("Runs a SELECT against the sample database (customers, orders) through a demo SQL input guard. This guard is not a database-enforced read-only permission boundary. Rejects common writes, comments, multiple statements and unknown tables. Results are capped at 50 rows.")]
     public string RunSqlReadonly(
         [Description("A single SELECT statement. Example: SELECT Name, Country FROM Customers ORDER BY Name")] string sql)
     {
