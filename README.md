@@ -119,7 +119,7 @@ stdio owns stdin/stdout, so **every log line goes to stderr**. `Program.cs` sets
 dotnet test
 ```
 
-21 tests: the guard matrix (writes, comments, multi-statement, unknown tables, empty input), tool behaviour against an in-memory SQLite database, and the 50-row cap.
+Unit tests cover the SQL guard matrix and tool behaviour against an in-memory SQLite database. A protocol integration test starts the actual server process over stdio and checks initialization, tool discovery, a successful read, and rejection of a write.
 
 > Windows Smart App Control blocks loading newly built, unsigned test assemblies. On such a machine run the tests in CI (Ubuntu) or use the stdio smoke test locally; the server itself runs fine because it is hosted by the signed `dotnet` process.
 
